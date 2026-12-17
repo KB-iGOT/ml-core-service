@@ -11,7 +11,7 @@ function initializeCloudClient() {
     let cloudConfig = {
       provider: process.env.CLOUD_STORAGE_PROVIDER,
       identity: process.env.CLOUD_STORAGE_ACCOUNTNAME,
-      credential: process.env.CLOUD_STORAGE_SECRET,
+      credential: (process.env.CLOUD_STORAGE_SECRET || "").replace(/\\n/g, "\n"),
       publicContainer: process.env.CLOUD_STORAGE_BUCKETNAME,
       region: process.env.CLOUD_STORAGE_REGION || null,
       projectId: process.env.CLOUD_STORAGE_PROJECT || null,
