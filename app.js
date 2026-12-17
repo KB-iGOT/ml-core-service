@@ -50,7 +50,6 @@ app.all("*", (req, res, next) => {
   console.log({ "Debugging ML Core Service": true });
   console.log("<------------Request log starts here------------------>");
   console.log("Request URL: ", req.url);
-  console.log("Request Headers: ", JSON.stringify(req.headers));
   console.log("Request Body: ", JSON.stringify(req.body));
   // console.log("Request Files: ", req.files);
   console.log("<--------------Request log ends here------------------>");
@@ -66,7 +65,7 @@ if (process.env.APPLICATION_ENV == "BM") {
     console.log("Environment: " + process.env.APPLICATION_ENV);
     console.log(
       "Application is running on the port running in BM " +
-        process.env.APPLICATION_PORT
+      process.env.APPLICATION_PORT
     );
   });
   server.keepAliveTimeout = 60000 * 120;
