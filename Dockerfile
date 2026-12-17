@@ -11,10 +11,10 @@ RUN chown -R appuser:appuser /opt/core
 USER appuser
 
 # Copy package.json first (better caching)
-COPY --chown=appuser:appuser package.json /opt/core/
+COPY --chown=appuser:appuser package.json package-lock.json /opt/core/
 
 # Install dependencies
-RUN npm install
+RUN npm ci
 
 # Copy the rest of the application files
 COPY --chown=appuser:appuser . /opt/core/
